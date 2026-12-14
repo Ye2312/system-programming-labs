@@ -1,5 +1,4 @@
 #include "platform.h"
-extern long linux_call(long nr, long a, long b, long c, long d, long e, long f);
 enum { SYS_WRITE = 1, SYS_MMAP = 9, SYS_MUNMAP = 11, SYS_CLOCK_GETTIME = 228 };
 void *platform_alloc(size_t bytes) {
     long addr = linux_call(SYS_MMAP, 0, (long)bytes, 3, 0x22, -1, 0);

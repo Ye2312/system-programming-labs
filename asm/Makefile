@@ -7,7 +7,7 @@ BASE = -std=c11 -Wall -Wextra -Wpedantic -march=x86-64 -masm=intel -Ipart2
 FREE = -ffreestanding -fno-builtin -fno-stack-protector -fno-pie
 CLI = cli/driver.c
 PART2_SRC = part2/core.S part2/ref.c part2/inline.c
-PART2_HDR = $(wildcard part2/*.h)
+PART2_HDR = $(filter-out part2/abi.h,$(wildcard part2/*.h))
 CLI_HDR = cli/platform.h
 CLI_PRODUCTS = build/lab9-static build/lab9-shared build/lab9-nolibc
 SEED ?= 9

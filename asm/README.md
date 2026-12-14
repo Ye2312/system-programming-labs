@@ -127,12 +127,32 @@ sudo dnf install clang gcc-c++ llvm lld valgrind libasan libubsan
 В Debian 13 для R1–R3 использованы кросс-компилятор, статическая libc для RV64, QEMU user mode и LLVM.
 
 ```sh
-sudo apt install build-essential clang llvm lld python3 gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu libc6-dev-riscv64-cross qemu-user
+sudo apt install build-essential clang llvm lld python3 gcc-riscv64-linux-gnu binutils-riscv64-linux-gnu libc6-dev-riscv64-cross qemu-user gdb-multiarch
 make rv-test SEED=9
 riscv64-linux-gnu-objdump -d -M no-aliases part1/build/rv-lab1
 riscv64-linux-gnu-readelf -Wr part2/build-rv/core.o part2/build-rv/abi.o
 make -C extras r3
 ```
+
+Цель `rv-test` собирает программы с помощью `riscv64-linux-gnu-gcc` и запускает их через `qemu-riscv64`. Для пошаговой проверки откройте два терминала в каталоге `asm` одной и той же ВМ. В первом запустите эмулятор и оставьте его ждать подключения.
+
+```sh
+qemu-riscv64 -g 1234 part1/build/rv-lab1
+```
+
+Во втором терминале откройте `gdb-multiarch -q -nx part1/build/rv-lab1` и введите в отладчике следующие команды.
+
+```text
+target remote 127.0.0.1:1234
+break *solve_mod
+continue
+si
+info registers a0 t0
+continue
+quit
+```
+
+После инструкции `srli t0, a0, 1` в `a0` остаётся исходное слово `0x39c6`, а в `t0` находится результат сдвига `0x1ce3`.
 
 </details>
 
