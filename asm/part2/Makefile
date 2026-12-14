@@ -20,6 +20,8 @@ all: $(BUILD)/liblab.a $(BUILD)/liblab.so
 $(BUILD):
 	mkdir -p $@
 
+$(BUILD)/test.o: abi.h
+
 $(BUILD)/%.o: %.c lab.h common.h layout.h rng.h | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(ARCH_FLAGS) $(WARN) -fPIC -c $< -o $@
 

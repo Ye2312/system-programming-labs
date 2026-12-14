@@ -1,4 +1,11 @@
 .DS_Store
 ~$*
-/make/bin/
+*.docx
 __pycache__/
+*.dSYM/
+/make/bin/
+/make/out/
+/asm/**/build/
+/asm/**/build-rv/
+/asm/**/build-san/
+/asm/part2/build-clang/

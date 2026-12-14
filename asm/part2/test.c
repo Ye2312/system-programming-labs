@@ -1,5 +1,5 @@
 #define _GNU_SOURCE
-#include "lab.h"
+#include "abi.h"
 #include "rng.h"
 #include <errno.h>
 #include <inttypes.h>
@@ -8,9 +8,6 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <unistd.h>
-
-uint64_t abi_invoke(LabSolver, const LabInput *, LabProgress, void *);
-void hostile_callback(size_t, void *);
 
 static const LabSolver implementations[] = { lab_asm, lab_inline, lab_ref };
 static const char *const names[] = { "asm", "inline", "C" };
